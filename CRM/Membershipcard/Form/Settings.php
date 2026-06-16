@@ -17,7 +17,7 @@ class CRM_Membershipcard_Form_Settings extends CRM_Core_Form {
     $shippableTo = CRM_Membershipcard_API_MembershipCardTemplate::cardTemplates();
     $this->add('select', 'membership_card_template_id', E::ts('Set Default Template'),
       $shippableTo,
-      TRUE, $attribute);
+      TRUE, ['class' => 'crm-select2']);
 
     $this->addButtons([
       [

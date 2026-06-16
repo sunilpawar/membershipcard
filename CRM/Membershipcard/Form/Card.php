@@ -220,7 +220,7 @@ class CRM_Membershipcard_Form_Card extends CRM_Core_Form {
   }
 
   protected function previewResults($memberships, $values) {
-    $template = $this->getTemplate($values['template_id']);
+    $template = $this->getCardTemplate($values['template_id']);
 
     $this->assign('preview', TRUE);
     $this->assign('memberships', $memberships);
@@ -318,7 +318,7 @@ class CRM_Membershipcard_Form_Card extends CRM_Core_Form {
     }
   }
 
-  protected function getTemplate($templateId) {
+  protected function getCardTemplate($templateId) {
     try {
       return civicrm_api3('MembershipCardTemplate', 'getsingle', [
         'id' => $templateId,
